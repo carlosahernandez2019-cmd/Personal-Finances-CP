@@ -234,7 +234,7 @@
 
   <!-- PAYCHECKS -->
   <div class="page" id="page-paychecks">
-    <div class="page-header"><div class="page-title">Paychecks</div><div class="page-subtitle">2026 schedule</div></div>
+    <div class="page-header"><div class="page-title">Paychecks</div><div class="page-subtitle">2027 schedule</div></div>
     <div id="paycheck-list"></div>
   </div>
 
@@ -407,7 +407,7 @@
 <!-- Firebase -->
 <script type="module">
 import { initializeApp }                              from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getDatabase, ref, set, onValue }             from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import { getDatabase, ref, set, get, onValue }             from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 import { getAuth, signInWithEmailAndPassword,
          signOut, onAuthStateChanged }                from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
@@ -424,8 +424,9 @@ const firebaseConfig = {
 const firebaseApp = initializeApp(firebaseConfig);
 const db   = getDatabase(firebaseApp);
 const auth = getAuth(firebaseApp);
-const dataRef = ref(db, 'finances_v3');
+const dataRef = ref(db, 'finances_2027');
 
+window._fbGetLegacy  = () => get(ref(db,'finances_v3'));
 window._fbSet        = data => set(dataRef, data);
 window._fbOnValue    = cb   => onValue(dataRef, cb);
 window._fbSignIn     = (email, password) => signInWithEmailAndPassword(auth, email, password);
@@ -482,18 +483,18 @@ const DEFAULT_STATE = {
     amex_save: [],
   },
   paychecks: [
-    {date:'2026-01-16',who:'Carlos',source:'ERC',received:true},{date:'2026-01-23',who:'Priscilla',source:'JCFS',received:true},{date:'2026-01-30',who:'Carlos',source:'ERC',received:true},
-    {date:'2026-02-10',who:'Priscilla',source:'JCFS',received:true},{date:'2026-02-13',who:'Carlos',source:'ERC',received:true},{date:'2026-02-25',who:'Priscilla',source:'JCFS',received:true},{date:'2026-02-28',who:'Carlos',source:'Arcus',received:true},
-    {date:'2026-03-10',who:'Priscilla',source:'JCFS',received:true},{date:'2026-03-15',who:'Carlos',source:'Arcus',received:true},{date:'2026-03-25',who:'Priscilla',source:'JCFS',received:true},{date:'2026-03-31',who:'Carlos',source:'Arcus',received:true},
-    {date:'2026-04-10',who:'Priscilla',source:'JCFS',received:true},{date:'2026-04-15',who:'Carlos',source:'Arcus',received:true},{date:'2026-04-24',who:'Priscilla',source:'JCFS',received:true},{date:'2026-04-30',who:'Carlos',source:'Arcus',received:true},
-    {date:'2026-05-08',who:'Priscilla',source:'JCFS',received:true},{date:'2026-05-15',who:'Carlos',source:'Arcus',received:true},{date:'2026-05-22',who:'Priscilla',source:'JCFS',received:true},{date:'2026-05-30',who:'Carlos',source:'Arcus',received:true},
-    {date:'2026-06-10',who:'Priscilla',source:'JCFS',received:false},{date:'2026-06-15',who:'Carlos',source:'Arcus',received:false},{date:'2026-06-25',who:'Priscilla',source:'JCFS',received:false},{date:'2026-06-30',who:'Carlos',source:'Arcus',received:false},
-    {date:'2026-07-10',who:'Priscilla',source:'JCFS',received:false},{date:'2026-07-15',who:'Carlos',source:'Arcus',received:false},{date:'2026-07-24',who:'Priscilla',source:'JCFS',received:false},{date:'2026-07-30',who:'Carlos',source:'Arcus',received:false},
-    {date:'2026-08-10',who:'Priscilla',source:'JCFS',received:false},{date:'2026-08-15',who:'Carlos',source:'Arcus',received:false},{date:'2026-08-25',who:'Priscilla',source:'JCFS',received:false},{date:'2026-08-30',who:'Carlos',source:'Arcus',received:false},
-    {date:'2026-09-10',who:'Priscilla',source:'JCFS',received:false},{date:'2026-09-15',who:'Carlos',source:'Arcus',received:false},{date:'2026-09-25',who:'Priscilla',source:'JCFS',received:false},{date:'2026-09-30',who:'Carlos',source:'Arcus',received:false},
-    {date:'2026-10-09',who:'Priscilla',source:'JCFS',received:false},{date:'2026-10-15',who:'Carlos',source:'Arcus',received:false},{date:'2026-10-23',who:'Priscilla',source:'JCFS',received:false},{date:'2026-10-30',who:'Carlos',source:'Arcus',received:false},
-    {date:'2026-11-10',who:'Priscilla',source:'JCFS',received:false},{date:'2026-11-15',who:'Carlos',source:'Arcus',received:false},{date:'2026-11-25',who:'Priscilla',source:'JCFS',received:false},{date:'2026-11-30',who:'Carlos',source:'Arcus',received:false},
-    {date:'2026-12-10',who:'Priscilla',source:'JCFS',received:false},{date:'2026-12-15',who:'Carlos',source:'Arcus',received:false},{date:'2026-12-24',who:'Priscilla',source:'JCFS',received:false},{date:'2026-12-30',who:'Carlos',source:'Arcus',received:false},
+    {date:'2027-01-08',who:'Priscilla',source:'JCFS',received:false},{date:'2027-01-15',who:'Carlos',source:'Arcus',received:false},{date:'2027-01-25',who:'Priscilla',source:'JCFS',received:false},{date:'2027-01-29',who:'Carlos',source:'Arcus',received:false},
+    {date:'2027-02-10',who:'Priscilla',source:'JCFS',received:false},{date:'2027-02-15',who:'Carlos',source:'Arcus',received:false},{date:'2027-02-25',who:'Priscilla',source:'JCFS',received:false},{date:'2027-02-26',who:'Carlos',source:'Arcus',received:false},
+    {date:'2027-03-10',who:'Priscilla',source:'JCFS',received:false},{date:'2027-03-15',who:'Carlos',source:'Arcus',received:false},{date:'2027-03-25',who:'Priscilla',source:'JCFS',received:false},{date:'2027-03-31',who:'Carlos',source:'Arcus',received:false},
+    {date:'2027-04-09',who:'Priscilla',source:'JCFS',received:false},{date:'2027-04-15',who:'Carlos',source:'Arcus',received:false},{date:'2027-04-23',who:'Priscilla',source:'JCFS',received:false},{date:'2027-04-30',who:'Carlos',source:'Arcus',received:false},
+    {date:'2027-05-10',who:'Priscilla',source:'JCFS',received:false},{date:'2027-05-14',who:'Carlos',source:'Arcus',received:false},{date:'2027-05-25',who:'Priscilla',source:'JCFS',received:false},{date:'2027-05-31',who:'Carlos',source:'Arcus',received:false},
+    {date:'2027-06-10',who:'Priscilla',source:'JCFS',received:false},{date:'2027-06-15',who:'Carlos',source:'Arcus',received:false},{date:'2027-06-25',who:'Priscilla',source:'JCFS',received:false},{date:'2027-06-30',who:'Carlos',source:'Arcus',received:false},
+    {date:'2027-07-09',who:'Priscilla',source:'JCFS',received:false},{date:'2027-07-15',who:'Carlos',source:'Arcus',received:false},{date:'2027-07-23',who:'Priscilla',source:'JCFS',received:false},{date:'2027-07-30',who:'Carlos',source:'Arcus',received:false},
+    {date:'2027-08-10',who:'Priscilla',source:'JCFS',received:false},{date:'2027-08-13',who:'Carlos',source:'Arcus',received:false},{date:'2027-08-25',who:'Priscilla',source:'JCFS',received:false},{date:'2027-08-31',who:'Carlos',source:'Arcus',received:false},
+    {date:'2027-09-10',who:'Priscilla',source:'JCFS',received:false},{date:'2027-09-15',who:'Carlos',source:'Arcus',received:false},{date:'2027-09-24',who:'Priscilla',source:'JCFS',received:false},{date:'2027-09-30',who:'Carlos',source:'Arcus',received:false},
+    {date:'2027-10-08',who:'Priscilla',source:'JCFS',received:false},{date:'2027-10-15',who:'Carlos',source:'Arcus',received:false},{date:'2027-10-25',who:'Priscilla',source:'JCFS',received:false},{date:'2027-10-29',who:'Carlos',source:'Arcus',received:false},
+    {date:'2027-11-10',who:'Priscilla',source:'JCFS',received:false},{date:'2027-11-15',who:'Carlos',source:'Arcus',received:false},{date:'2027-11-25',who:'Priscilla',source:'JCFS',received:false},{date:'2027-11-30',who:'Carlos',source:'Arcus',received:false},
+    {date:'2027-12-10',who:'Priscilla',source:'JCFS',received:false},{date:'2027-12-15',who:'Carlos',source:'Arcus',received:false},{date:'2027-12-24',who:'Priscilla',source:'JCFS',received:false},{date:'2027-12-31',who:'Carlos',source:'Arcus',received:false},
   ],
   expenses: [],
   ccTransactions: [],
@@ -568,12 +569,23 @@ function initFirebase() {
       $('screen-loading').style.display = 'flex';
       window._fbOnValue(snapshot => {
         const data = snapshot.val();
+        const finish = () => { $('screen-loading').style.display = 'none'; $('app').style.display = 'flex'; renderOverview(); };
         if (data) {
           state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), data);
+          finish();
+        } else {
+          // First 2027 launch: carry balances over from the 2026 data, start history fresh
+          window._fbGetLegacy().then(snap => {
+            const old = snap.val();
+            if (old) {
+              ['accounts','creditCards','categories'].forEach(k => { if (old[k]) state[k] = old[k]; });
+              state.paychecks = JSON.parse(JSON.stringify(DEFAULT_STATE.paychecks));
+              state.expenses = []; state.ccTransactions = []; state.amexTransactions = [];
+              saveState();
+            }
+            finish();
+          }).catch(finish);
         }
-        $('screen-loading').style.display = 'none';
-        $('app').style.display = 'flex';
-        renderOverview();
       });
     } else {
       $('screen-loading').style.display = 'none';
